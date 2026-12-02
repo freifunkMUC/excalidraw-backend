@@ -1,7 +1,7 @@
 name: docker
 
 # Pull requests and pushes: build and smoke test; pushes to master and tags
-# publish ghcr.io/freifunkmuc/excalidraw-backend. A weekly run rebuilds
+# publish ghcr.io/freifunkmuc/excalidraw-backend. A daily run rebuilds
 # without cache and publishes only if the published image has pending Debian
 # package upgrades or the pinned base image changed since it was built.
 
@@ -17,7 +17,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "23 4 * * 1"
+    - cron: "23 4 * * *"
 
 env:
   REGISTRY: ghcr.io
