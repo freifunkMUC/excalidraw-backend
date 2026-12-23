@@ -13,4 +13,4 @@ docker run -d --name "$net-srv" --network "$net" --network-alias srv "$img" >/de
 (cd "$dir" && npm init -y >/dev/null && npm i --no-audit --no-fund socket.io-client@4.8 >/dev/null)
 cp "$(dirname "$0")/client.js" "$dir/client.js"
 sleep 3
-docker run --rm --network "$net" -v "$dir":/app:ro -w /app node:22-slim node client.js
+docker run --rm --network "$net" -v "$dir":/app:ro -w /app node:26-slim node client.js

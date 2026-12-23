@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
+import * as prom from '@prometheus-io/client';
 import express from 'express';
 import * as http from 'http';
-import * as prom from 'prom-client';
 import * as io from 'socket.io';
 
 const port = process.env.PROMETHEUS_PORT || 9090;
@@ -31,14 +31,14 @@ export interface IMetricsOptions {
 }
 
 export interface IMetrics {
-    bytesReceived: prom.Counter;
-    bytesTransmitted: prom.Counter;
-    connectTotal: prom.Counter;
-    connectedSockets: prom.Gauge;
-    disconnectTotal: prom.Counter;
-    errorsTotal: prom.Counter;
-    eventsReceivedTotal: prom.Counter;
-    eventsSentTotal: prom.Counter;
+    bytesReceived: prom.Counter<string>;
+    bytesTransmitted: prom.Counter<string>;
+    connectTotal: prom.Counter<string>;
+    connectedSockets: prom.Gauge<string>;
+    disconnectTotal: prom.Counter<string>;
+    errorsTotal: prom.Counter<string>;
+    eventsReceivedTotal: prom.Counter<string>;
+    eventsSentTotal: prom.Counter<string>;
 }
 
 /**
